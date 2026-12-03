@@ -1,5 +1,11 @@
 # Setting Up CUDA on Fedora
 
+Set up CUDA in a Fedora Toolbox container for llama.cpp builds.
+
+**Who it is for:** Fedora users who want an isolated CUDA toolchain.
+
+**Prerequisites:** Fedora with Toolbox installed and an NVIDIA GPU.
+
 In this guide we setup [Nvidia CUDA](https://docs.nvidia.com/cuda/) in a toolbox container. This guide is applicable for:
 
 - [Fedora Workstation](https://fedoraproject.org/workstation/)
@@ -281,3 +287,8 @@ You have successfully set up CUDA on Fedora within a toolbox environment using t
 - [Podman Documentation](https://podman.io/get-started)
 
 ---
+
+## Related pages
+- [Build backends](build-backends.md)
+- [Backend sycl](../reference/backend-sycl.md)
+- [Documentation index](../README.md)

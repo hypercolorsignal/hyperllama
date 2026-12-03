@@ -1,5 +1,11 @@
 # Text-to-speech (TTS)
 
+Per-model usage notes for text-to-speech support through llama-tts and the server.
+
+**Who it is for:** Users generating speech from text with llama.cpp.
+
+**Prerequisites:** A build with audio support and a TTS model.
+
 llama.cpp supports audio generation via `libmtmd`. The following tools can be used:
 - [llama-tts](../../tools/tts/README.md), see its README for common usage and params
 - [llama-server](../../tools/server/README.md) via the `/tts` endpoint and the OpenAI-compatible `/v1/audio/speech` API
@@ -528,3 +534,8 @@ hf download openbmb/VoxCPM2 --local-dir VoxCPM2
 python convert_hf_to_gguf.py VoxCPM2 --outfile VoxCPM2.gguf
 python convert_hf_to_gguf.py VoxCPM2 --mmproj --outfile mmproj-VoxCPM2.gguf
 ```
+
+## Related pages
+- [Tts norm patterns](tts-norm-patterns.md)
+- [Multimodal](multimodal.md)
+- [Documentation index](../README.md)

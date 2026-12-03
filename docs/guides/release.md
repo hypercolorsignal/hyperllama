@@ -1,5 +1,11 @@
 # Release process
 
+Describe the semantic versioning rules and the steps to produce a llama.cpp release.
+
+**Who it is for:** Maintainers preparing a release.
+
+**Prerequisites:** Write access to the repository and the release tooling.
+
 llama.cpp uses [semantic versioning](https://semver.org) (`MAJOR.MINOR.PATCH`).
 
 ## Version bump guidelines
@@ -26,7 +32,7 @@ identify which PRs require a version bump before cutting a release._
 
 ## Making a release
 
-Releases are created by running the [make-release](.github/workflows/make-release.yml)
+Releases are created by running the [make-release](../../.github/workflows/make-release.yml)
 which is a manual workflow.
 
 The workflow runs against the branch selected in the "Run workflow" dialog
@@ -53,3 +59,6 @@ channels:
 - **llama-install.sh**  — downloads pre-built binaries built from the release tag.
 - **Package managers**  — consume the git tag directly.
 - **Build from source** — users clone the repo and check out the tag.
+
+## Related pages
+- [Documentation index](../README.md)

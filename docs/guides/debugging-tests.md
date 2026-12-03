@@ -1,5 +1,11 @@
 # Debugging Tests Tips
 
+Tips for running and debugging a single test to shorten the feedback loop.
+
+**Who it is for:** Contributors working on the C++ test suite.
+
+**Prerequisites:** A configured build directory with tests enabled.
+
 ## How to run & execute or debug a specific test without anything else to keep the feedback loop short?
 
 There is a script called debug-test.sh in the scripts folder whose parameter takes a REGEX and an optional test number.
@@ -102,3 +108,7 @@ Example:
 ```bash
 gdb --args ~/llama.cpp/build-ci-debug/bin/test-tokenizer-0 "~/llama.cpp/tests/../models/ggml-vocab-llama-spm.gguf"
 ```
+
+## Related pages
+- [Build](build.md)
+- [Documentation index](../README.md)

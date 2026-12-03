@@ -1,5 +1,11 @@
 # Install pre-built version of llama.cpp
 
+Install pre-built llama.cpp packages from conda-forge, Winget, Homebrew, MacPorts or Nix.
+
+**Who it is for:** Users who do not want to build from source.
+
+**Prerequisites:** A supported package manager.
+
 | Install via | Windows | Mac  | Linux |
 |-------------|---------|------|-------|
 | conda-forge | ✅      | ✅   | ✅   |
@@ -76,3 +82,8 @@ nix-env --file '<nixpkgs>' --install --attr llama-cpp
 For non-flake enabled installs.
 
 This expression is automatically updated within the [nixpkgs repo](https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/by-name/ll/llama-cpp/package.nix#L164).
+
+## Related pages
+- [Build](build.md)
+- [Models](models.md)
+- [Documentation index](../README.md)

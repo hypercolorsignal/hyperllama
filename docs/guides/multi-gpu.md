@@ -1,5 +1,11 @@
 # Using multiple GPUs with llama.cpp
 
+Split and run a model across multiple GPUs, with command-line recipes.
+
+**Who it is for:** Users with more than one GPU.
+
+**Prerequisites:** A multi-GPU build and a model large enough to benefit.
+
 This guide explains how to run [llama.cpp](https://github.com/ggml-org/llama.cpp) across more than one GPU. It covers the split modes, the command-line flags that control them, the limitations you need to know about, and ready-to-use recipes for `llama-cli` and `llama-server`.
 
 The CLI arguments listed here are the same for both tools - or most llama.cpp binaries for that matter.
@@ -125,3 +131,8 @@ P2P requires driver support (usually restricted to workstation/datacenter GPUs) 
 | Performance is worse with multi-GPU than single-GPU | The performance is bottlenecked by GPU interconnect speed. For `--split-mode tensor`, verify that NCCL is being used. Try `--split-mode layer` (less communication than `tensor`). Increase GPU interconnect speed via more PCIe lanes or e.g. NVLink (if available). |
 | GPU not used at all | `--n-gpu-layers` is `0` or too low - try explicitly setting `-ngl all`. Or you are accidentally hiding the GPUs via an environment variable like `CUDA_VISIBLE_DEVICES=-1`. Or your build doesn't include support for the relevant backend. |
 | Crashes or corrupted outputs after setting `GGML_CUDA_P2P=1` | Some motherboards and BIOS settings (e.g. with IOMMU enabled) don't support CUDA peer-to-peer reliably. Unset `GGML_CUDA_P2P`. |
+
+## Related pages
+- [Build backends](build-backends.md)
+- [Moe cache](moe-cache.md)
+- [Documentation index](../README.md)

@@ -1,5 +1,11 @@
 # GLMV-EDGE
 
+Usage and GGUF conversion notes for GLM-Edge vision models.
+
+**Who it is for:** Users running GLM-Edge vision models.
+
+**Prerequisites:** Supported GLM-Edge model weights.
+
 Currently this implementation supports [glm-edge-v-2b](https://huggingface.co/THUDM/glm-edge-v-2b) and [glm-edge-v-5b](https://huggingface.co/THUDM/glm-edge-v-5b).
 
 ## Usage
@@ -41,3 +47,7 @@ python convert_hf_to_gguf.py ../model_path
 ```
 
 Now both the LLM part and the image encoder are in the `model_path` directory.
+
+## Related pages
+- [Multimodal](multimodal.md)
+- [Documentation index](../README.md)

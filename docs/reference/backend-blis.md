@@ -1,5 +1,10 @@
-BLIS Installation Manual
-------------------------
+# BLIS Installation Manual
+
+Install BLIS and use it as a BLAS backend for llama.cpp.
+
+**Who it is for:** Users who need a portable BLAS implementation.
+
+**Prerequisites:** A BLIS build environment and permissions to install libraries.
 
 BLIS is a portable software framework for high-performance BLAS-like dense linear algebra libraries. It has received awards and recognition, including the 2023 James H. Wilkinson Prize for Numerical Software and the 2020 SIAM Activity Group on Supercomputing Best Paper Prize. BLIS provides a new BLAS-like API and a compatibility layer for traditional BLAS routine calls. It offers features such as object-based API, typed API, BLAS and CBLAS compatibility layers.
 
@@ -58,3 +63,8 @@ Please follow this [stackoverflow page](https://stackoverflow.com/questions/7068
 
 1. https://github.com/flame/blis#getting-started
 2. https://github.com/flame/blis/blob/master/docs/Multithreading.md
+
+## Related pages
+- [Backend aocl](backend-aocl.md)
+- [Build](../guides/build.md)
+- [Documentation index](../README.md)

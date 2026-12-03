@@ -1,12 +1,18 @@
 # llama.cpp INI Presets
 
+INI preset files and how the server uses them.
+
+**Who it is for:** Users who want reusable server configuration.
+
+**Prerequisites:** A server build that reads INI presets.
+
 ## Introduction
 
 The INI preset feature, introduced in [PR#17859](https://github.com/ggml-org/llama.cpp/pull/17859), allows users to create reusable and shareable parameter configurations for llama.cpp.
 
 ## Using Presets with the Server
 
-When running multiple models on the server (router mode), INI preset files can be used to configure model-specific parameters. Please refer to the [server documentation](../tools/server/README.md) for more details.
+When running multiple models on the server (router mode), INI preset files can be used to configure model-specific parameters. Please refer to the [server documentation](../../tools/server/README.md) for more details.
 
 ### Using a Hugging Face Preset
 
@@ -108,3 +114,8 @@ Note:
 - Only the `[*]` and default sections are used; options written before any section header belong to "default. Named sections are ignored
 - Tool-specific options can be specified, but will be ignored (with a warning) if the example doesn't support it<br/>Example: if you specify `port = 1234`, only `llama-server` will use it, other examples will ignore it
 - `model` or `hf-repo` are not recommended to be configured system-level, because it may introduce conflicts<br/>Example: a `hf-repo` in the config file still takes effect when you pass `-m` on the command line, so you may load a different model than expected
+
+## Related pages
+- [Completions](completions.md)
+- [Install](../guides/install.md)
+- [Documentation index](../README.md)

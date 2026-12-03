@@ -1,5 +1,11 @@
 # Speculative Decoding
 
+Speculative decoding implementations, command-line options and benchmarking.
+
+**Who it is for:** Users tuning generation speed with a draft model.
+
+**Prerequisites:** A target model and a compatible draft model.
+
 llama.cpp supports speculative decoding, a technique that can significantly accelerate token generation by predicting multiple tokens ahead of the main model.
 
 [Speculative decoding](https://en.wikipedia.org/wiki/Transformer_(deep_learning)#Speculative_decoding) leverages the fact that computing n tokens in a batch (as in prompt processing) is more efficient than computing n sequentially (as in response generation). By generating draft tokens quickly and then verifying them with the target model in a single batch, this approach can achieve substantial speedups when the draft predictions are frequently correct.
@@ -513,5 +519,10 @@ statistics ngram_map_k: #calls(b,g,a) = 6 1690 26, #gen drafts = 26, #acc drafts
 
 ## Benchmarking
 
-To measure the end-to-end effect of speculative decoding (throughput, latency, and draft acceptance) across diverse prompts, see the SPEED-Bench client in [tools/server/bench/speed-bench](../tools/server/bench/speed-bench/README.md).
+To measure the end-to-end effect of speculative decoding (throughput, latency, and draft acceptance) across diverse prompts, see the SPEED-Bench client in [tools/server/bench/speed-bench](../../tools/server/bench/speed-bench/README.md).
 It runs against a running `llama-server` and can compare a baseline run against a speculative-decoding run.
+
+## Related pages
+- [Moe cache](../guides/moe-cache.md)
+- [Performance troubleshooting](../guides/performance-troubleshooting.md)
+- [Documentation index](../README.md)

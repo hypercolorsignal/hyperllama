@@ -1,5 +1,11 @@
 # Build llama.cpp locally
 
+How to build llama.cpp locally with the CPU and BLAS paths.
+
+**Who it is for:** Anyone building llama.cpp from source.
+
+**Prerequisites:** A C++ compiler and CMake installed.
+
 The main product of this project is the `llama` library. Its C-style interface can be found in [include/llama.h](../../include/llama.h).
 
 The project also includes many example programs and tools using the `llama` library. The examples range from simple, minimal code snippets to sophisticated sub-projects such as an OpenAI-compatible HTTP server.
@@ -102,11 +108,11 @@ This provides BLAS acceleration using only the CPU. Make sure to have OpenBLAS i
 
 ### BLIS
 
-Check [BLIS.md](./backend/BLIS.md) for more information.
+Check [BLIS.md](../reference/backend-blis.md) for more information.
 
 ### AMD AOCL-BLAS
 
-For AMD CPU inference, the [ZenDNN backend](#zendnn) is recommended. AOCL-BLAS is also available as a vendor option for the generic `GGML_BLAS` backend.
+For AMD CPU inference, the [ZenDNN backend](./build-backends.md#zendnn) is recommended. AOCL-BLAS is also available as a vendor option for the generic `GGML_BLAS` backend.
 
 Source `amd-libs.cfg` from your AOCL install (MT tree by default), then build (CMake 3.27+ recommended for the `AOCL` / `AOCL_mt` vendors):
 
@@ -116,14 +122,14 @@ cmake -B build -DGGML_BLAS=ON -DGGML_BLAS_VENDOR=AOCL_mt -DBLAS_INCLUDE_DIRS="${
 cmake --build build --config Release
 ```
 
-Full steps, threading notes, and a fallback for older CMake: [AOCL.md](./backend/AOCL.md).
+Full steps, threading notes, and a fallback for older CMake: [AOCL.md](../reference/backend-aocl.md).
 
 ### Intel oneMKL
 
 Building through oneAPI compilers will make avx_vnni instruction set available for intel processors that do not support avx512 and avx512_vnni.
 > Note: This build config **does not support Intel GPU and NPU**.
->  - For Intel GPU support, refer to [OpenVINO](#openvino), [SYCL](#sycl) and [Vulkan](#vulkan) backends.
->  - For Intel NPU support, refer to [OpenVINO](#openvino) backend.
+>  - For Intel GPU support, refer to [OpenVINO](./build-backends.md#openvino), [SYCL](./build-backends.md#sycl) and [Vulkan](./build-backends.md#vulkan) backends.
+>  - For Intel NPU support, refer to [OpenVINO](./build-backends.md#openvino) backend.
 
 - Using manual oneAPI installation:
   By default, `GGML_BLAS_VENDOR` is set to `Generic`, so if you already sourced intel environment script and assign `-DGGML_BLAS=ON` in cmake, the mkl version of Blas will automatically been selected. Otherwise please install oneAPI and follow the below steps:
@@ -152,3 +158,8 @@ In most cases, it is possible to build and use multiple backends at the same tim
 
 Backends can be built as dynamic libraries that can be loaded dynamically at runtime. This allows you to use the same llama.cpp binary on different machines with different GPUs. To enable this feature, use the `GGML_BACKEND_DL` option when building.
 
+## Related pages
+- [Build backends](build-backends.md)
+- [Install](install.md)
+- [Build profiling](build-profiling.md)
+- [Documentation index](../README.md)

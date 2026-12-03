@@ -1,6 +1,12 @@
 # Function Calling
 
-[chat.h](../common/chat.h) (https://github.com/ggml-org/llama.cpp/pull/9639) adds support for [OpenAI-style function calling](https://platform.openai.com/docs/guides/function-calling) and is used in:
+Overview of OpenAI-style function calling support in llama.cpp chat templates and tools.
+
+**Who it is for:** Developers using tool calls through the chat API or server.
+
+**Prerequisites:** A model with a tool-capable chat template.
+
+[chat.h](../../common/chat.h) (https://github.com/ggml-org/llama.cpp/pull/9639) adds support for [OpenAI-style function calling](https://platform.openai.com/docs/guides/function-calling) and is used in:
 - `llama-server` when started w/ `--jinja` flag
 
 ## Universal support w/ Native & Generic handlers
@@ -325,10 +331,10 @@ llama-server --jinja -fa -hf bartowski/gemma-2-2b-it-GGUF:Q8_0
 llama-server --jinja -fa -hf bartowski/c4ai-command-r-v01-GGUF:Q2_K
 ```
 
-To get the official template from original HuggingFace repos, you can use [scripts/get_chat_template.py](../scripts/get_chat_template.py) (see examples invocations in [models/templates/README.md](../models/templates/README.md))
+To get the official template from original HuggingFace repos, you can use [scripts/get_chat_template.py](../../scripts/get_chat_template.py) (see examples invocations in [models/templates/README.md](../../models/templates/README.md))
 
 > [!TIP]
-> If there is no official `tool_use` Jinja template, you may want to set `--chat-template chatml` to use a default that works with many models (YMMV!), or write your own (e.g. we provide a custom [llama-cpp-deepseek-r1.jinja](../models/templates/llama-cpp-deepseek-r1.jinja) for DeepSeek R1 distills)
+> If there is no official `tool_use` Jinja template, you may want to set `--chat-template chatml` to use a default that works with many models (YMMV!), or write your own (e.g. we provide a custom [llama-cpp-deepseek-r1.jinja](../../models/templates/llama-cpp-deepseek-r1.jinja) for DeepSeek R1 distills)
 
 > [!CAUTION]
 > Beware of extreme KV quantizations (e.g. `-ctk q4_0`), they can substantially degrade the model's tool calling performance.
@@ -426,3 +432,8 @@ curl http://localhost:9931/v1/chat/completions -d '{
 ```
 
 </details>
+
+## Related pages
+- [Multimodal](multimodal.md)
+- [Auto parser](../architecture/auto-parser.md)
+- [Documentation index](../README.md)

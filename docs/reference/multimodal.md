@@ -1,9 +1,15 @@
 # Multimodal
 
+Overview of multimodal input support and links to per-model notes.
+
+**Who it is for:** Users adding image or audio input to llama.cpp workflows.
+
+**Prerequisites:** A build with multimodal support.
+
 llama.cpp supports multimodal input via `libmtmd`. Currently, there are 2 tools support this feature:
-- [llama-cli](../tools/cli/README.md)
-- [llama-server](../tools/server/README.md) via OpenAI-compatible `/chat/completions` API
-- [llama-mtmd-cli](../tools/mtmd/README.md), for testing and development
+- [llama-cli](../../tools/cli/README.md)
+- [llama-server](../../tools/server/README.md) via OpenAI-compatible `/chat/completions` API
+- [llama-mtmd-cli](../../tools/mtmd/README.md), for testing and development
 
 Currently, we support **image**, **audio** and **video** input.
 
@@ -143,3 +149,9 @@ NOTE: some models may require large context window, for example: `-c 8192`
 ## Finding more models:
 
 GGUF models on Huggingface with vision capabilities can be found here: https://huggingface.co/models?pipeline_tag=image-text-to-text&sort=trending&search=gguf
+
+## Related pages
+- [Multimodal tts](multimodal-tts.md)
+- [Models](../guides/models.md)
+- [Add model](../guides/add-model.md)
+- [Documentation index](../README.md)

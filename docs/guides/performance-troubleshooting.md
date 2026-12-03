@@ -1,7 +1,13 @@
 # Token generation performance troubleshooting
 
+Check whether generation is running on the GPU and whether the CPU is oversaturated.
+
+**Who it is for:** Users investigating slow token generation.
+
+**Prerequisites:** A working llama.cpp build and a model to test with.
+
 ## Verifying that the model is running on the GPU with CUDA
-Make sure you compiled llama with the correct env variables according to [this guide](/docs/build.md#cuda), so that llama accepts the `-ngl N` (or `--n-gpu-layers N`) flag. When running llama, you may configure `N` to be very large, and llama will offload the maximum possible number of layers to the GPU, even if it's less than the number you configured. For example:
+Make sure you compiled llama with the correct env variables according to [this guide](./build-backends.md#cuda), so that llama accepts the `-ngl N` (or `--n-gpu-layers N`) flag. When running llama, you may configure `N` to be very large, and llama will offload the maximum possible number of layers to the GPU, even if it's less than the number you configured. For example:
 ```shell
 ./llama-cli -m "path/to/model.gguf" -ngl 200000 -p "Please sir, may I have some "
 ```
@@ -38,3 +44,9 @@ Result:
 | -t 1 -ngl 2000000 | 5.5 |
 | -t 7 -ngl 2000000 | 8.7 |
 | -t 4 -ngl 2000000 | 9.1 |
+
+## Related pages
+- [Build](build.md)
+- [Build backends](build-backends.md)
+- [Multi gpu](multi-gpu.md)
+- [Documentation index](../README.md)

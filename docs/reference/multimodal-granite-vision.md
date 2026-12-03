@@ -1,5 +1,11 @@
 # Granite Vision
 
+How to download and run Granite Vision with llama.cpp.
+
+**Who it is for:** Users running Granite Vision models.
+
+**Prerequisites:** Granite Vision model weights and GRANITE_MODEL set.
+
 Download the model and point your `GRANITE_MODEL` environment variable to the path.
 
 ```bash
@@ -184,3 +190,7 @@ $ ./build/bin/llama-mtmd-cli -m $LLM_GGUF_PATH \
     -c 16384 \
     --temp 0
 ```
+
+## Related pages
+- [Multimodal](multimodal.md)
+- [Documentation index](../README.md)

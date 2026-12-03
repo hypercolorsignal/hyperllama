@@ -1,5 +1,11 @@
 # GGML-VirtGPU Backend
 
+Reference for the GGML-VirtGPU backend: protocol, features, build requirements and limitations.
+
+**Who it is for:** Users and contributors working with VirtGPU offload.
+
+**Prerequisites:** A hypervisor and guest that support VirtGPU.
+
 The GGML-VirtGPU backend enables GGML applications to run machine
 learning computations on host hardware while the application itself
 runs inside a virtual machine.  It uses host-guest shared memory to
@@ -178,5 +184,10 @@ Commands and data are serialized using a custom binary protocol with:
 
 ## See Also
 
-- [Development and Testing](VirtGPU/development.md)
-- [Backend configuration](VirtGPU/configuration.md)
+- [Development and Testing](backend-virgpu-development.md)
+- [Backend configuration](backend-virgpu-configuration.md)
+
+## Related pages
+- [Backend virgpu configuration](backend-virgpu-configuration.md)
+- [Backend virgpu development](backend-virgpu-development.md)
+- [Documentation index](../README.md)

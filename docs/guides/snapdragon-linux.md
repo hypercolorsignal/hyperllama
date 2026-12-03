@@ -1,5 +1,11 @@
 # Snapdragon-based Linux devices
 
+Cross-compile, install and run llama.cpp on Snapdragon-based Linux devices.
+
+**Who it is for:** Developers targeting Snapdragon Linux devices.
+
+**Prerequisites:** The Snapdragon Linux Docker toolchain image.
+
 The cross-compilation is performed using the Snapdragon Linux Docker toolchain image (see
 [github.com/snapdragon-toolchain](https://github.com/snapdragon-toolchain)):
 
@@ -91,3 +97,7 @@ Alternatively, you can run the binary directly on the device:
 $ ./bin/llama-cli -m Llama-3.2-3B-Instruct-Q4_0.gguf --device HTP0 -ngl 99 -p "what is the most popular cookie in the world?"
 ```
 
+## Related pages
+- [Backend snapdragon](../reference/backend-snapdragon.md)
+- [Build backends](build-backends.md)
+- [Documentation index](../README.md)

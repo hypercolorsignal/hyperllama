@@ -1,5 +1,13 @@
 # Docker
 
+Run llama.cpp in Docker, including GPU variants for CUDA, MUSA and SYCL.
+
+**Who it is for:** Users who prefer containers over local builds.
+
+**Prerequisites:** Docker with the relevant GPU container runtime, if applicable.
+
+TODO(review): several Usage sections repeat; unify them when the variants are reconciled.
+
 ## Prerequisites
 * Docker must be installed and running on your system.
 * Create a folder to store big models & intermediate files (ex. /llama/models)
@@ -38,7 +46,7 @@ Additionally, there the following images, similar to the above:
 - `ghcr.io/ggml-org/llama.cpp:light-s390x`: Identical to `light`, an alias for the `s390x` platform. (platforms: `linux/s390x`)
 - `ghcr.io/ggml-org/llama.cpp:server-s390x`: Identical to `server`, an alias for the `s390x` platform. (platforms: `linux/s390x`)
 
-The GPU enabled images are not currently tested by CI beyond being built. They are not built with any variation from the ones in the Dockerfiles defined in [.devops/](../.devops/) and the GitHub Action defined in [.github/workflows/docker.yml](../.github/workflows/docker.yml). If you need different settings (for example, a different CUDA, ROCm or MUSA library, you'll need to build the images locally for now).
+The GPU enabled images are not currently tested by CI beyond being built. They are not built with any variation from the ones in the Dockerfiles defined in [.devops/](../../.devops/) and the GitHub Action defined in [.github/workflows/docker.yml](../../.github/workflows/docker.yml). If you need different settings (for example, a different CUDA, ROCm or MUSA library, you'll need to build the images locally for now).
 
 ## Usage
 
@@ -152,7 +160,7 @@ docker build -t local/llama.cpp:server-intel --target server -f .devops/intel.Do
 ```
 
 You may want to pass in some different `ARGS`, depending on the SYCL environment supported by your container host, as well as the GPU architecture.
-Refer to [.devops/intel.Dockerfile](../.devops/intel.Dockerfile) for the available `ARGS` and their defaults.
+Refer to [.devops/intel.Dockerfile](../../.devops/intel.Dockerfile) for the available `ARGS` and their defaults.
 
 The resulting images, are essentially the same as the non-SYCL images:
 
@@ -175,4 +183,10 @@ docker run --device /dev/dri/renderD128:/dev/dri/renderD128 --device /dev/dri/ca
 
 *Notes:*
 - Docker has been tested successfully on native Linux. WSL support has not been verified yet.
-- You may need to install Intel GPU driver on the **host** machine *(Please refer to the [Linux configuration](./backend/SYCL.md#linux) for details)*.
+- You may need to install Intel GPU driver on the **host** machine *(Please refer to the [Linux configuration](../reference/backend-sycl.md#linux) for details)*.
+
+## Related pages
+- [Install](install.md)
+- [Build](build.md)
+- [Backend sycl](../reference/backend-sycl.md)
+- [Documentation index](../README.md)

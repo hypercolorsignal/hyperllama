@@ -1,3 +1,11 @@
+# Build llama.cpp locally (for RISC-V SpacemiT)
+
+Build and run llama.cpp on RISC-V SpacemiT boards, including quantization notes.
+
+**Who it is for:** Users building on RISC-V SpacemiT hardware.
+
+**Prerequisites:** A SpacemiT cross toolchain and a compatible board.
+
 > [!IMPORTANT]
 > This build documentation is specific only to RISC-V SpacemiT SOCs.
 
@@ -139,3 +147,8 @@ hart isa        : rv64imafdcv_zicbom_zicbop_zicboz_zicntr_zicond_zicsr_zifencei_
 | qwen35 2B Q4_1                 |   1.19 GiB |     1.88 B | CPU        |       8 |      128 |  1 |    0 |           tg128 |         16.49 ± 0.01 |
 | gemma4 E4B Q4_K - Medium       |   4.76 GiB |     7.52 B | CPU        |       8 |      128 |  1 |    0 |           pp128 |         21.13 ± 0.01 |
 | gemma4 E4B Q4_K - Medium       |   4.76 GiB |     7.52 B | CPU        |       8 |      128 |  1 |    0 |           tg128 |          5.66 ± 0.00 |
+
+## Related pages
+- [Build](build.md)
+- [Backend et](../reference/backend-et.md)
+- [Documentation index](../README.md)

@@ -1,5 +1,11 @@
 # MobileVLM
 
+Conversion and platform-specific run notes for MobileVLM models.
+
+**Who it is for:** Users running MobileVLM on desktop or mobile hardware.
+
+**Prerequisites:** MobileVLM weights and an mmproj file.
+
 Currently this implementation supports [MobileVLM-1.7B](https://huggingface.co/mtgv/MobileVLM-1.7B) / [MobileVLM_V2-1.7B](https://huggingface.co/mtgv/MobileVLM_V2-1.7B) variants.
 
 for more information, please go to [Meituan-AutoML/MobileVLM](https://github.com/Meituan-AutoML/MobileVLM)
@@ -375,3 +381,7 @@ llama_print_timings:       total time =   14371.19 ms /   446 tokens
 ```sh
 zhangjidong05, yangyang260, huyiming03, chenxiaotao03, ZiangWu-77
 ```
+
+## Related pages
+- [Multimodal](multimodal.md)
+- [Documentation index](../README.md)

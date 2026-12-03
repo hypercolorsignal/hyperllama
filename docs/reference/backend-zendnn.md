@@ -1,9 +1,15 @@
 # llama.cpp for AMD ZenDNN
 
+AMD ZenDNN backend reference: operations, data types, build and known issues.
+
+**Who it is for:** Users on AMD CPUs with ZenDNN installed.
+
+**Prerequisites:** A supported AMD CPU and ZenDNN libraries.
+
 > [!WARNING]
 > **Note:** ZenDNN is **not** the same as zDNN.
 > - **ZenDNN** (this page): AMD's deep learning library for AMD EPYC CPUs
-> - **zDNN**: IBM's Deep Neural Network acceleration library for IBM Z & LinuxONE Mainframes ([see zDNN documentation](zDNN.md))
+> - **zDNN**: IBM's Deep Neural Network acceleration library for IBM Z & LinuxONE Mainframes ([see zDNN documentation](backend-zdnn.md))
 
 - [Background](#background)
 - [OS](#os)
@@ -235,3 +241,8 @@ Please add the **[ZenDNN]** prefix/tag in issues/PRs titles to help the ZenDNN-t
 ## TODO
 
 - Expand operation support beyond MUL_MAT and MUL_MAT_ID (attention operations, activations, etc.)
+
+## Related pages
+- [Backend aocl](backend-aocl.md)
+- [Backend zdnn](backend-zdnn.md)
+- [Documentation index](../README.md)

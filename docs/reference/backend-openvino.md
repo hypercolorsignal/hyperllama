@@ -1,5 +1,11 @@
 # OpenVINO Backend for llama.cpp
 
+OpenVINO backend reference: supported devices, precisions, tools and configuration.
+
+**Who it is for:** Users running inference with Intel hardware through OpenVINO.
+
+**Prerequisites:** The OpenVINO runtime and a supported Intel device.
+
 > [!NOTE]
 > Performance and memory optimizations, accuracy validation, broader quantization coverage, broader operator and model support are work in progress.
 
@@ -1091,3 +1097,8 @@ build\ReleaseOV\bin\llama-simple.exe -m "C:\models\Llama-3.2-1B-Instruct-Q4_K_M.
 - Accuracy validation
 - Broader quantization coverage
 - Support for additional model architectures
+
+## Related pages
+- [Build backends](../guides/build-backends.md)
+- [Docker](../guides/docker.md)
+- [Documentation index](../README.md)

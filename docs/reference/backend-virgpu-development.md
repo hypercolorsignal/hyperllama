@@ -1,5 +1,11 @@
 # Development and Testing
 
+Development and testing workflow for the VirtGPU backend.
+
+**Who it is for:** Contributors working on the VirtGPU backend.
+
+**Prerequisites:** A build with VirtGPU support and a test guest/host pair.
+
 ## Development
 
 ### Code Generation
@@ -220,3 +226,8 @@ cd $BREW_VIRGL_DIR
 mv $VIRGL_LIB ${VIRGL_LIB}.orig
 ln -s $VIRGL_BUILD_DIR/src/$VIRGL_LIB
 ```
+
+## Related pages
+- [Backend virgpu](backend-virgpu.md)
+- [Backend virgpu configuration](backend-virgpu-configuration.md)
+- [Documentation index](../README.md)

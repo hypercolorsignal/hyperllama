@@ -1,5 +1,13 @@
 # Snapdragon-based devices
 
+Setup, build, install and environment reference for Snapdragon-based devices.
+
+**Who it is for:** Users running llama.cpp on Snapdragon hardware.
+
+**Prerequisites:** Supported Snapdragon device or toolchain.
+
+TODO(review): the removed snapdragon README overlapped the Linux and Windows guides; check for duplicated setup text.
+
 ## Setup
 
 The cross-compilation toolchain images are provided by the
@@ -13,8 +21,8 @@ The unified build utility (`scripts/snapdragon/build.py`) automatically pulls
 and orchestrates these containers to perform target compilation.
 You only need to ensure that Docker (or Docker Desktop on macOS/Windows) is running on your host machine.
 Specific setup, build, and installation details for Linux and Windows on Snapdragon platforms are documented in:
-* [Linux on Snapdragon guide](linux.md)
-* [Windows on Snapdragon guide](windows.md)
+* [Linux on Snapdragon guide](../guides/snapdragon-linux.md)
+* [Windows on Snapdragon guide](../guides/snapdragon-windows.md)
 
 ## How to Build
 
@@ -449,3 +457,9 @@ Notes:
 
   The default (`50`) is tuned for general performance and thermal/power balance (covers decode batches while letting the CPU sleep during longer prefills).
   For benchmarking, consider more aggressive settings like `10`-`20` or `1` for full polling.
+
+## Related pages
+- [Snapdragon linux](../guides/snapdragon-linux.md)
+- [Snapdragon windows](../guides/snapdragon-windows.md)
+- [Backend snapdragon developer](backend-snapdragon-developer.md)
+- [Documentation index](../README.md)

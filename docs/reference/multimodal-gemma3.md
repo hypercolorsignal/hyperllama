@@ -1,5 +1,11 @@
 # Gemma 3 vision
 
+Conversion and usage notes for Gemma 3 vision models.
+
+**Who it is for:** Users running Gemma 3 with visual input.
+
+**Prerequisites:** A Gemma 3 model and its mmproj file.
+
 > [!IMPORTANT]
 >
 > This is very experimental, only used for demo purpose.
@@ -49,3 +55,7 @@ cmake --build build --target llama-mtmd-cli
 # run it
 ./build/bin/llama-mtmd-cli -m {text_model}.gguf --mmproj mmproj.gguf --image your_image.jpg
 ```
+
+## Related pages
+- [Multimodal](multimodal.md)
+- [Documentation index](../README.md)

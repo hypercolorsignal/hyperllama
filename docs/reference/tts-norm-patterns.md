@@ -1,5 +1,11 @@
 # TTS normalization patterns
 
+Specification of the TTS text normalization pattern syntax and error handling.
+
+**Who it is for:** Contributors working on text normalization for speech models.
+
+**Prerequisites:** Familiarity with the TTS tools and the pattern API.
+
 Text-to-speech models often need their input normalized before tokenization: numbers, currencies, dates and symbols spelled out, punctuation mapped, spacing fixed. The exact rules are model-specific (they must match what the model was trained on), so they live in the model's `tts` task template rather than in C++.
 
 Jinja has no regex support, and exposing `std::regex` / Python `re` would not help: the two differ in many details (`\d`, `\w`, `\b`, lookbehind, case folding, backtracking limits), so a template could give different results in llama.cpp and in Python. Instead, task templates get two functions with a small matching language whose semantics are defined here:
@@ -12,8 +18,8 @@ A third function, `tts_dict(name, key)`, gives the template access to dictionari
 A fourth one, `tts_g2p(word)`, gives the pronunciation of a word by the letter-to-sound model of the mmproj, when the caller provides one (see below).
 
 Implementations:
-- C++: [common/chat-tts-norm.cpp](../common/chat-tts-norm.cpp), injected into task templates by `common_chat_template_render()` in [common/chat.cpp](../common/chat.cpp). They are not available to chat templates.
-- Python reference: [scripts/chat_tts_norm.py](../scripts/chat_tts_norm.py), for use with `jinja2` (`env.globals["tts_norm_scan"] = chat_tts_norm.tts_norm_scan`)
+- C++: [common/chat-tts-norm.cpp](../../common/chat-tts-norm.cpp), injected into task templates by `common_chat_template_render()` in [common/chat.cpp](../../common/chat.cpp). They are not available to chat templates.
+- Python reference: [scripts/chat_tts_norm.py](../../scripts/chat_tts_norm.py), for use with `jinja2` (`env.globals["tts_norm_scan"] = chat_tts_norm.tts_norm_scan`)
 - Both are checked against each other by `tests/test-jinja.cpp` (`test-jinja -py "tts norm patterns.*"`)
 
 ## Example
@@ -154,3 +160,8 @@ Classes may overlap (e.g. U+0085 is both `%s` and `%c`). `%a` intentionally incl
 ## Errors
 
 Invalid patterns are rejected when the function is called, with a message and a position, for example: unbalanced parentheses, a quantifier with nothing to repeat, multiple quantifiers (`a+?`), repeating a zero-width assertion (`%b+`), unknown escapes (`%q`), unescaped `]` or `}`, an empty set, a lookbehind wider than one codepoint and `(?i)` not at the start.
+
+## Related pages
+- [Multimodal tts](multimodal-tts.md)
+- [Parsing](../architecture/parsing.md)
+- [Documentation index](../README.md)

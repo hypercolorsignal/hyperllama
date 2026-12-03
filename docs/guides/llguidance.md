@@ -1,5 +1,11 @@
 # LLGuidance Support in llama.cpp
 
+Use LLGuidance for constrained decoding and JSON Schema guided generation.
+
+**Who it is for:** Users who need structured or constrained output.
+
+**Prerequisites:** A llama.cpp build with LLGuidance support.
+
 [LLGuidance](https://github.com/guidance-ai/llguidance) is a library for constrained decoding (also called constrained sampling or structured outputs) for Large Language Models (LLMs). Initially developed as the backend for the [Guidance](https://github.com/guidance-ai/guidance) library, it can also be used independently.
 
 LLGuidance supports JSON Schemas and arbitrary context-free grammars (CFGs) written in a [variant](https://github.com/guidance-ai/llguidance/blob/main/docs/syntax.md) of Lark syntax. It is [very fast](https://github.com/guidance-ai/jsonschemabench/tree/main/maskbench) and has [excellent](https://github.com/guidance-ai/llguidance/blob/main/docs/json_schema.md) JSON Schema coverage but requires the Rust compiler, which complicates the llama.cpp build process.
@@ -19,7 +25,7 @@ This requires the Rust compiler and the `cargo` tool to be [installed](https://w
 
 ## Interface
 
-There are no new command-line arguments or modifications to `common_params`. When enabled, grammars starting with `%llguidance` are passed to LLGuidance instead of the [current](../grammars/README.md) llama.cpp grammars. Additionally, JSON Schema requests (e.g., using the `-j` argument in `llama-cli`) are also passed to LLGuidance.
+There are no new command-line arguments or modifications to `common_params`. When enabled, grammars starting with `%llguidance` are passed to LLGuidance instead of the [current](../../grammars/README.md) llama.cpp grammars. Additionally, JSON Schema requests (e.g., using the `-j` argument in `llama-cli`) are also passed to LLGuidance.
 
 For your existing GBNF grammars, you can use [gbnf_to_lark.py script](https://github.com/guidance-ai/llguidance/blob/main/python/llguidance/gbnf_to_lark.py) to convert them to LLGuidance Lark-like format.
 
@@ -51,3 +57,8 @@ See [LLGuidance syntax docs](https://github.com/guidance-ai/llguidance/blob/main
 ## Error Handling
 
 Errors are currently printed to `stderr`, and generation continues. Improved error handling may be added in the future.
+
+## Related pages
+- [Build backends](build-backends.md)
+- [Completions](../reference/completions.md)
+- [Documentation index](../README.md)

@@ -1,5 +1,11 @@
 # XCFramework
 
+Use the precompiled XCFramework for iOS, visionOS, tvOS and macOS Swift projects.
+
+**Who it is for:** Apple platform developers integrating llama.cpp.
+
+**Prerequisites:** A Swift project targeting a supported Apple platform.
+
 The XCFramework is a precompiled version of the library for iOS, visionOS, tvOS,
 and macOS. It can be used in Swift projects without the need to compile the
 library from source. For example:
@@ -29,3 +35,8 @@ let package = Package(
 
 The above example is using an intermediate build `b5046` of the library. This can be modified
 to use a different version by changing the URL and checksum.
+
+## Related pages
+- [Install](install.md)
+- [Build](build.md)
+- [Documentation index](../README.md)

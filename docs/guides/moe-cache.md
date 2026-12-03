@@ -1,5 +1,11 @@
 # MoE cache
 
+Configure the MoE cache to keep hot experts in device memory for small batches.
+
+**Who it is for:** Users running mixture-of-experts models with experts in host memory.
+
+**Prerequisites:** A MoE model and a build that supports expert offloading.
+
 When the experts of MoE layers stay in host memory (`-cmoe`, `-ncmoe`, `-ot`), the MoE cache keeps the most used ones in device memory for small batches (decode, speculative decoding). Large batches still upload the experts they use.
 
 | Argument | |
@@ -24,3 +30,8 @@ From these runs it fits the upload and CPU speeds of the machine, then replays t
 - **Server command:** keep your own arguments (`-t`, `-c`, expert placement, load mode); the speeds and the free device memory depend on them.
 - **`--max-mib N`:** tunes a smaller cache than what fits on the device. The runs in `--out` are reused while the command stays the same, so trying another value is instant.
 - **`--markdown`:** prints Markdown tables to paste in a PR.
+
+## Related pages
+- [Multi gpu](multi-gpu.md)
+- [Speculative decoding](../reference/speculative-decoding.md)
+- [Documentation index](../README.md)

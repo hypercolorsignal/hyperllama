@@ -1,10 +1,15 @@
-
 # Android
+
+How to build and run llama.cpp on Android via Android Studio, Termux or the NDK.
+
+**Who it is for:** Developers targeting Android devices.
+
+**Prerequisites:** Android SDK or NDK installed, or Termux on the device.
 
 ## Build GUI binding using Android Studio
 
 Import the `examples/llama.android` directory into Android Studio, then perform a Gradle sync and build the project.
-![Project imported into Android Studio](./android/imported-into-android-studio.jpg)
+![Project imported into Android Studio](../android/imported-into-android-studio.jpg)
 
 This Android binding supports hardware acceleration up to `SME2` for **Arm** and `AMX` for **x86-64** CPUs on Android and ChromeOS devices.
 It automatically detects the host's hardware to load compatible kernels. As a result, it runs seamlessly on both the latest premium devices and older devices that may lack modern CPU features or have limited RAM, without requiring any manual configuration.
@@ -77,7 +82,7 @@ Notes:
 
 The above command configures a portable Android `arm64-v8a` build. Do not add a global `-march` flag unless you intentionally want to raise the baseline instruction set for every compiled source.
 
-For optional KleidiAI acceleration on Android `arm64-v8a`, see the [Arm KleidiAI section in build.md](./build.md#arm-kleidiai).
+For optional KleidiAI acceleration on Android `arm64-v8a`, see the [Arm KleidiAI section in build.md](./build-backends.md#arm-kleidiai).
 
 Feel free to adjust the Android ABI for your target. Once the project is configured:
 
@@ -105,3 +110,8 @@ $ LD_LIBRARY_PATH=lib ./bin/llama-simple -m {model}.gguf -c {context-size} -p "{
 That's it!
 
 Be aware that Android will not find the library path `lib` on its own, so we must specify `LD_LIBRARY_PATH` in order to run the installed executables. Android does support `RPATH` in later API levels, so this could change in the future. Refer to the previous section for information about `context-size` (very important!) and running other `examples`.
+
+## Related pages
+- [Build backends](build-backends.md)
+- [Backend snapdragon](../reference/backend-snapdragon.md)
+- [Documentation index](../README.md)

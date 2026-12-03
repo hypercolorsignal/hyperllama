@@ -1,5 +1,11 @@
 # Snapdragon-based Windows devices
 
+Install Windows and Qualcomm SDKs and build the Hexagon backend on Snapdragon Windows devices.
+
+**Who it is for:** Developers targeting Snapdragon Windows devices.
+
+**Prerequisites:** Windows SDKs, Hexagon SDK and the required drivers.
+
 ## Tool Dependencies
 
 Native Windows 11 arm64 builds have the following tool dependencies:
@@ -186,3 +192,8 @@ Signing Certificate Chain:
 Successfully verified: .\pkg-wos\lib\libggml-htp.cat
 ...
 ```
+
+## Related pages
+- [Backend snapdragon](../reference/backend-snapdragon.md)
+- [Backend snapdragon developer](../reference/backend-snapdragon-developer.md)
+- [Documentation index](../README.md)

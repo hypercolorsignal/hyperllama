@@ -1,9 +1,12 @@
-> [!IMPORTANT]
-> This build documentation is specific only to IBM Z & LinuxONE mainframes (s390x). You can find the build documentation for other architectures: [build.md](build.md).
-
 # Build llama.cpp locally (for s390x)
 
-The main product of this project is the `llama` library. Its C-style interface can be found in [include/llama.h](../include/llama.h).
+Build and tune llama.cpp on IBM Z and LinuxONE (s390x), including zDNN notes.
+
+**Who it is for:** Users building on IBM Z or LinuxONE systems.
+
+**Prerequisites:** An s390x toolchain; optional zDNN library for acceleration.
+
+The main product of this project is the `llama` library. Its C-style interface can be found in [include/llama.h](../../include/llama.h).
 
 The project also includes many example programs and tools using the `llama` library. The examples range from simple, minimal code snippets to sophisticated sub-projects such as an OpenAI-compatible HTTP server.
 
@@ -274,3 +277,8 @@ IBM VXE/VXE2 SIMD acceleration depends on the BLAS implementation. It is strongl
 -   ❓ - acceleration unknown, please contribute if you can test it yourself
 
 Last Updated by **Aaron Teo (aaron.teo1@ibm.com)** on Nov 3, 2026.
+
+## Related pages
+- [Build](build.md)
+- [Backend zdnn](../reference/backend-zdnn.md)
+- [Documentation index](../README.md)

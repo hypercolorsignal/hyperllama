@@ -1,5 +1,11 @@
 # Hexagon backend developer details
 
+Internal details of the Hexagon backend: buffers, tiled weights, op development and multi-device partitioning.
+
+**Who it is for:** Contributors developing the Hexagon backend.
+
+**Prerequisites:** Familiarity with the Hexagon SDK and ggml backend internals.
+
 ## Backend libraries
 
 The Hexagon backend consists of two parts:
@@ -50,7 +56,7 @@ To support running models larger than 3.5GB on a single device, the Hexagon back
 
 Alternatively, users can partition and split the model across multiple virtual sessions or physical NPUs using layer-splitting,
 tensor-splitting, or row-splitting modes. For user-facing execution modes and examples, see the
-[Snapdragon user guide](README.md#multi-device-execution-modes).
+[Snapdragon user guide](backend-snapdragon.md#multi-device-execution-modes).
 
 ## Tiled Weight Formats
 
@@ -59,7 +65,7 @@ Tiling groups 2D matrix blocks contiguously:
 - Eliminates strided row reads when fetching 2D tiles into VTCM via DMA.
 - Matches native HVX vector width (128 bytes) and HMX systolic array dimensions (32x32).
 - Repacking happens on the host during model load (`set_tensor()`) or via runtime repacking (`rt-repack`).
-Implementation: [`htp-repack.cpp`](../../../ggml/src/ggml-hexagon/htp-repack.cpp).
+Implementation: [`htp-repack.cpp`](../../ggml/src/ggml-hexagon/htp-repack.cpp).
 
 ### Tile Dimensions and Grid Layout
 
@@ -231,7 +237,7 @@ Writing high-performance operators for Hexagon requires following specific guide
 
 - All operators must use the `DDR -> DMA -> VTCM -> compute (HVX/HMX) -> VTCM -> DMA -> DDR` data flow.
 - **No direct reads or writes to `tensor->data`**: Do not dereference `tensor->data` pointers directly (scalar or HVX). All tensor transfers must go through DMA, because bypass DMA writes are not L1D/L2 coherent and tensors may reside in 40-bit extended address space.
-- **Rare exception (small index/position tensors)**: For small metadata tensors that require scalar indexing (such as `ids`, `pos`, or row indices), use [`htp_tensor_read()`](../../../ggml/src/ggml-hexagon/htp/htp-tensor.h) to copy into a 128-byte aligned local DDR buffer (`ddr_spad_base` or stack). It handles extended addresses, arbitrary strides, and `dccleaninva` + `syncht` cache maintenance in one place.
+- **Rare exception (small index/position tensors)**: For small metadata tensors that require scalar indexing (such as `ids`, `pos`, or row indices), use [`htp_tensor_read()`](../../ggml/src/ggml-hexagon/htp/htp-tensor.h) to copy into a 128-byte aligned local DDR buffer (`ddr_spad_base` or stack). It handles extended addresses, arbitrary strides, and `dccleaninva` + `syncht` cache maintenance in one place.
 - Use `dma_addr_t` only for DMA base and final addresses. Form a final address by adding a 32-bit byte offset to a
   `dma_addr_t` tensor base address. This permits a 64-bit mapped base address on newer platforms while retaining 32-bit
   relative addressing.
@@ -245,14 +251,14 @@ Writing high-performance operators for Hexagon requires following specific guide
 
 - Because every push must be matched by a pop, `dma_queue_flush()` is not required when the pipeline sequence is followed
   properly. Flushing is only used in rare exceptions where a batch of operations is pushed without individual pops.
-- Use the DMA queue interface from [`dma-queue.h`](../../../ggml/src/ggml-hexagon/htp/dma-queue.h)
+- Use the DMA queue interface from [`dma-queue.h`](../../ggml/src/ggml-hexagon/htp/dma-queue.h)
   (`dma_queue_push()`, `dma_queue_pop()`, and `dma_queue_flush()`).
 - For new simple ops, prefer the generic double-buffered pipeline drivers in
-  [`dma-pipeline.h`](../../../ggml/src/ggml-hexagon/htp/dma-pipeline.h) (`dma_pipe_io_run`, `dma_pipe_in_run`,
+  [`dma-pipeline.h`](../../ggml/src/ggml-hexagon/htp/dma-pipeline.h) (`dma_pipe_io_run`, `dma_pipe_in_run`,
   `dma_pipe_out_run`), which use dummy pushes, `dma_queue_pop().src`/`.dst` slot recycling, and `dma_queue_flush()`
-  at the end of the op. See [`cumsum-ops.c`](../../../ggml/src/ggml-hexagon/htp/cumsum-ops.c),
-  [`diag-ops.c`](../../../ggml/src/ggml-hexagon/htp/diag-ops.c), and
-  [`pad-ops.c`](../../../ggml/src/ggml-hexagon/htp/pad-ops.c) for reference implementations.
+  at the end of the op. See [`cumsum-ops.c`](../../ggml/src/ggml-hexagon/htp/cumsum-ops.c),
+  [`diag-ops.c`](../../ggml/src/ggml-hexagon/htp/diag-ops.c), and
+  [`pad-ops.c`](../../ggml/src/ggml-hexagon/htp/pad-ops.c) for reference implementations.
 
 ### Avoid Scalar Reads and Writes to VTCM
 
@@ -262,14 +268,14 @@ Writing high-performance operators for Hexagon requires following specific guide
 
 - Hexagon cores do not have hardware division instructions.
 - For recurring divisions across iterations or threads, use `fastdiv` from
-  [`hex-fastdiv.h`](../../../ggml/src/ggml-hexagon/htp/hex-fastdiv.h) with precomputed divisors (such as
+  [`hex-fastdiv.h`](../../ggml/src/ggml-hexagon/htp/hex-fastdiv.h) with precomputed divisors (such as
   `octx->ctx->mdev.count_div` or `octx->n_hvx_div`).
 - Do not call `init_fastdiv_values()` for single-use divisions; use standard compiler division (`/`) instead.
 
 ### Host-Side Precomputation via `kernel_params`
 
 - Precompute tensor shapes, strides, scale conversions, tiling layouts, and validation checks on the host CPU during graph
-  preparation in [`htp-kparams.cpp`](../../../ggml/src/ggml-hexagon/htp-kparams.cpp).
+  preparation in [`htp-kparams.cpp`](../../ggml/src/ggml-hexagon/htp-kparams.cpp).
 - Pack precomputed parameters into the operator's fixed `kernel_params` structure in `htp_op_node` (such as
   `htp_mm_kernel_params`, `htp_unary_kernel_params`, `htp_fa_kernel_params`, `htp_get_rows_kernel_params`).
 - The NPU executes directly using `octx->kernel_params` without redundant runtime metadata extraction or validation.
@@ -278,13 +284,13 @@ Writing high-performance operators for Hexagon requires following specific guide
   - Ensure the kernel does not ignore host-computed fields (for example, falling back to `octx->n_hvx` instead of
     using `kparams->n_hvx`, or ignoring precomputed `tasks_per_hvx` and chunk counts).
   - Both human developers and coding agents must audit both sides of the interface: ensure fields populated in `kernel_params`
-    in [`htp-kparams.cpp`](../../../ggml/src/ggml-hexagon/htp-kparams.cpp) are actively and consistently utilized by the
+    in [`htp-kparams.cpp`](../../ggml/src/ggml-hexagon/htp-kparams.cpp) are actively and consistently utilized by the
     corresponding operator entry point and worker threads in `htp/*-ops.c`.
 
 ### Tracing Instrumentation
 
 - All kernels must include trace events for performance profiling and timeline visualization in Perfetto
-  ([`htp-trace.h`](../../../ggml/src/ggml-hexagon/htp/htp-trace.h)).
+  ([`htp-trace.h`](../../ggml/src/ggml-hexagon/htp/htp-trace.h)).
 - Surround compute sections with `htp_trace_event_start(tr, HTP_TRACE_EVT_HVX_COMP, (uint16_t) info)` and
   `htp_trace_event_stop(tr, HTP_TRACE_EVT_HVX_COMP, (uint16_t) info)`.
 - Use specific event types for major phases:
@@ -340,7 +346,7 @@ Writing high-performance operators for Hexagon requires following specific guide
 
 - Keep trailing backslashes in multiline `#define` macros cleanly aligned to a consistent column.
 - Avoid trailing whitespace after macro backslashes.
-- Use [`scripts/snapdragon/ggml-hexagon-align-macros.py`](../../../scripts/snapdragon/ggml-hexagon-align-macros.py) to inspect, diff,
+- Use [`scripts/snapdragon/ggml-hexagon-align-macros.py`](../../scripts/snapdragon/ggml-hexagon-align-macros.py) to inspect, diff,
   or automatically align macro definitions across Hexagon kernel sources:
 
   ```bash
@@ -353,7 +359,7 @@ Writing high-performance operators for Hexagon requires following specific guide
 
 ### Binary Inspection and Spill Analysis
 
-Use [`scripts/snapdragon/ggml-hexagon-inspect.py`](../../../scripts/snapdragon/ggml-hexagon-inspect.py) to audit Hexagon binaries for register
+Use [`scripts/snapdragon/ggml-hexagon-inspect.py`](../../scripts/snapdragon/ggml-hexagon-inspect.py) to audit Hexagon binaries for register
 spills, unexpected float promotions, or disassembly:
 
 - Always verify that compute kernels have zero in-loop vector spills (`--spills --strict`) and no float promotions (`--promotions`).
@@ -387,8 +393,8 @@ sessions.
 
 ### Partitioning Helper in `htp-tensor.h`
 
-Common partitioning logic is factored into [`htp_tensor_mdev_partition`](../../../ggml/src/ggml-hexagon/htp/htp-tensor.h)
-in [`htp-tensor.h`](../../../ggml/src/ggml-hexagon/htp/htp-tensor.h):
+Common partitioning logic is factored into [`htp_tensor_mdev_partition`](../../ggml/src/ggml-hexagon/htp/htp-tensor.h)
+in [`htp-tensor.h`](../../ggml/src/ggml-hexagon/htp/htp-tensor.h):
 
 - Calculates the per-device work range `struct htp_tensor_mdev_range { uint32_t start; uint32_t count; }` given
   `total_units`, `units_per_chunk`, `mdev_idx`, `mdev_count`, and the precomputed `mdev_count_div`.
@@ -397,8 +403,8 @@ in [`htp-tensor.h`](../../../ggml/src/ggml-hexagon/htp/htp-tensor.h):
 
 ### Row-Partitioned Operators
 
-For row-wise operators (such as binary ops in [`binary-ops.c`](../../../ggml/src/ggml-hexagon/htp/binary-ops.c)
-and unary ops in [`unary-ops.c`](../../../ggml/src/ggml-hexagon/htp/unary-ops.c)):
+For row-wise operators (such as binary ops in [`binary-ops.c`](../../ggml/src/ggml-hexagon/htp/binary-ops.c)
+and unary ops in [`unary-ops.c`](../../ggml/src/ggml-hexagon/htp/unary-ops.c)):
 
 ```c
 const uint32_t total_rows = ne01 * ne02 * ne03;
@@ -422,7 +428,7 @@ if (nrows == 0) {
 
 For flat 1D element-wise operations:
 - Partition total linear elements `N = ne0 * ne1 * ne2 * ne3` in HVX vector-sized chunks (`elems_per_line = 128 / elem_size`).
-- Requires 1D contiguity via [`htp_tensor_is_contiguous`](../../../ggml/src/ggml-hexagon/htp/htp-tensor.h); otherwise pass
+- Requires 1D contiguity via [`htp_tensor_is_contiguous`](../../ggml/src/ggml-hexagon/htp/htp-tensor.h); otherwise pass
   `0` to trigger Device 0 fallback.
 
 ### Single-Device Fallback (Device 0)
@@ -473,7 +479,7 @@ Multi-device execution synchronizes worker sessions across devices using explici
 ### Synchronization Fence Protocol
 
 Multi-device execution synchronizes worker sessions through atomic fence slots and barriers defined in
-[`htp-fence.h`](../../../ggml/src/ggml-hexagon/htp/htp-fence.h):
+[`htp-fence.h`](../../ggml/src/ggml-hexagon/htp/htp-fence.h):
 
 ```
 [NPU Session 0]                              [NPU Session 1]
@@ -501,10 +507,10 @@ Multi-device execution synchronizes worker sessions through atomic fence slots a
   atomic_uint * my_fence = htp_mdev_fence_slot(fence_base, mdev_idx);
   ```
 
-- **Writing to fence ([`htp_fence_write`](../../../ggml/src/ggml-hexagon/htp/htp-fence.h#L17))**:
+- **Writing to fence ([`htp_fence_write`](../../ggml/src/ggml-hexagon/htp/htp-fence.h#L17))**:
   Stores `seq` and `status`, issues a `syncht` thread synchronization barrier, and flushes/invalidates the line
   using `Q6_dccleaninva_A(fence)`.
-- **Reading from peer fence ([`htp_fence_read`](../../../ggml/src/ggml-hexagon/htp/htp-fence.h#L25))**:
+- **Reading from peer fence ([`htp_fence_read`](../../ggml/src/ggml-hexagon/htp/htp-fence.h#L25))**:
   Executes `Q6_dccleaninva_A(fence)` and `syncht` before reading atomic values to ensure fresh data from DDR.
 
 ### Deterministic Monotonic Sequence Numbers
@@ -524,3 +530,8 @@ Multi-device execution synchronizes worker sessions through atomic fence slots a
 - In the kernel, ensure all pushed DMA operations have been popped in strict FIFO order (or flushed via `dma_queue_flush()`) to drain the queue.
 - Because all DDR writes use bypass DMA, no per-tensor output cache flush is needed.
 - Never signal completion before all DMA transfers are drained.
+
+## Related pages
+- [Backend snapdragon](backend-snapdragon.md)
+- [Snapdragon windows](../guides/snapdragon-windows.md)
+- [Documentation index](../README.md)

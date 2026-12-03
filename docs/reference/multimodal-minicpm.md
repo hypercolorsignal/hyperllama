@@ -1,5 +1,11 @@
 # MiniCPM-V and MiniCPM-o models
 
+Conversion and inference notes for the MiniCPM-V and MiniCPM-o model family.
+
+**Who it is for:** Users running MiniCPM vision and omni models.
+
+**Prerequisites:** MiniCPM model weights and a build with multimodal support.
+
 Conversion and inference notes for the MiniCPM vision and omni models. Merged from eight pages that repeated the same build steps.
 
 <!-- merged from docs/multimodal/minicpmv2.5.md, docs/multimodal/minicpmv2.6.md, docs/multimodal/minicpmo2.6.md, docs/multimodal/minicpmv4.0.md, docs/multimodal/minicpmo4.0.md, docs/multimodal/minicpmv4.5.md, docs/multimodal/minicpmv4.6.md, docs/multimodal/minicpmv4.7.md -->
@@ -412,3 +418,8 @@ Inference on Linux or Mac
 ```
 
 The chat template enables thinking by default. Pass `--chat-template-kwargs '{"enable_thinking": false}'` to `llama-server` to turn it off.
+
+## Related pages
+- [Multimodal](multimodal.md)
+- [Models](../guides/models.md)
+- [Documentation index](../README.md)

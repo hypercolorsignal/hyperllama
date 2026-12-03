@@ -1,5 +1,11 @@
 # Obtaining and quantizing models
 
+Find, convert and quantize GGUF models for use with llama.cpp.
+
+**Who it is for:** Users preparing models for local inference.
+
+**Prerequisites:** Disk space for the model and a working llama.cpp build.
+
 The [Hugging Face](https://huggingface.co) platform hosts [thousands of models](https://huggingface.co/models?library=gguf&sort=trending) compatible with `llama.cpp`:
 
 - [Trending](https://huggingface.co/models?library=gguf&sort=trending)
@@ -16,7 +22,7 @@ You can use the same CLI invocation to download from other sites, by pointing th
 After downloading a model, use the CLI tools to run it locally - see below.
 
 `llama.cpp` requires the model to be stored in the [GGUF](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md) file format. Models in other data formats can be converted to GGUF using the `convert_*.py` Python scripts in this repo.
-To learn more about model quantization, [read this documentation](../tools/quantize/README.md)
+To learn more about model quantization, [read this documentation](../../tools/quantize/README.md)
 
 The Hugging Face platform provides a variety of online tools for converting, quantizing and hosting models with `llama.cpp`:
 
@@ -44,3 +50,9 @@ These modes are mutually exclusive and require a model with a PLE table, such as
 A numbered backbone is auto-discovered and checked as usual; explicitly supplied paths outside that numbered set are appended as extra shards. Their split numbering is ignored, and the loader uses the actual combined tensor count. Paths already in the discovered set are loaded once. If the main filename does not follow the numbered naming scheme, an explicit backbone list must still match its declared split count and order.
 
 If an extra shard holds only `per_layer_token_embd.weight`, it replaces the PLE table of the model. If the model already has the table, the extra shard overrides it. A backbone split that holds only that tensor is skipped, and it can be absent from disk. This lets one PLE file be shared across quants and releases, for example `-m model-Q4_K_M-00001-of-00003.gguf --shard /fast/ple-Q8_0.gguf`.
+
+## Related pages
+- [Install](install.md)
+- [Build](build.md)
+- [Multimodal](../reference/multimodal.md)
+- [Documentation index](../README.md)

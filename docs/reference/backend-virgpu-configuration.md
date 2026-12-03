@@ -1,5 +1,11 @@
 # GGML-VirtGPU Backend Configuration
 
+Environment variables for the VirtGPU frontend, hypervisor and backend.
+
+**Who it is for:** Users configuring VirtGPU passthrough setups.
+
+**Prerequisites:** A VirtGPU-enabled guest and host configuration.
+
 This document describes the environment variables used by the ggml-virtgpu backend system, covering both the frontend (guest-side) and backend (host-side) components.
 
 ## Environment Variables Overview
@@ -172,3 +178,8 @@ export APIR_LLAMA_CPP_LOG_TO_FILE="/tmp/ggml.log"
 # Guest configuration
 export GGML_REMOTING_USE_APIR_CAPSET=1
 ```
+
+## Related pages
+- [Backend virgpu](backend-virgpu.md)
+- [Backend virgpu development](backend-virgpu-development.md)
+- [Documentation index](../README.md)

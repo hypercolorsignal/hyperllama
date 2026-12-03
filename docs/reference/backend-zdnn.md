@@ -1,10 +1,16 @@
 # llama.cpp for IBM zDNN Accelerator
 
+IBM zDNN accelerator reference: support matrix, build options and environment variables.
+
+**Who it is for:** Users on IBM Z hardware with zDNN installed.
+
+**Prerequisites:** An IBM Z system and the zDNN library.
+
 > [!WARNING]
 > **Note:** zDNN is **not** the same as ZenDNN.
 >
 > - **zDNN** (this page): IBM's Deep Neural Network acceleration library for IBM Z & LinuxONE Mainframes
-> - **ZenDNN**: AMD's deep learning library for AMD EPYC CPUs ([see ZenDNN documentation](ZenDNN.md))
+> - **ZenDNN**: AMD's deep learning library for AMD EPYC CPUs ([see ZenDNN documentation](backend-zendnn.md))
 
 ## Background
 
@@ -106,3 +112,8 @@ build/bin/llama-server -hf taronaeo/Granite-3.3-2B-Instruct-BE-GGUF:Q4_K_M -fa o
 ```
 
 Note: FlashAttention (`-fa on`) is strongly recommended as it forces attention to run on the IBM zAIU accelerator instead of the CPU ([see PR](https://github.com/ggml-org/llama.cpp/pull/30512)). By default, FlashAttention is turned off.
+
+## Related pages
+- [Backend zendnn](backend-zendnn.md)
+- [Build s390x](../guides/build-s390x.md)
+- [Documentation index](../README.md)

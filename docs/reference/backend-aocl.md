@@ -1,14 +1,20 @@
 # AMD AOCL-BLAS
 
+Use AMD AOCL-BLAS as the BLAS backend for llama.cpp.
+
+**Who it is for:** Users on AMD CPUs who want an optimized BLAS library.
+
+**Prerequisites:** An AMD CPU and the AOCL libraries installed.
+
 > [!NOTE]
-> The [ZenDNN backend](ZenDNN.md) is the recommended path for inference on AMD CPUs. Refer to its documentation for the currently supported operations and data types. This page covers AOCL-BLAS as a vendor option for the generic `GGML_BLAS` backend.
+> The [ZenDNN backend](backend-zendnn.md) is the recommended path for inference on AMD CPUs. Refer to its documentation for the currently supported operations and data types. This page covers AOCL-BLAS as a vendor option for the generic `GGML_BLAS` backend.
 
 AOCL-BLAS is AMD's BLAS library, optimized for AMD EPYC and Ryzen CPUs.
 llama.cpp can link against it through the existing BLAS backend (`GGML_BLAS`).
 
 The BLAS backend can use AOCL-BLAS for eligible large prompt GEMMs and generally does not participate in token generation.
 F32 weights are passed to `cblas_sgemm` directly. Other types are converted to F32 first, so a quantized model can be slower than the native CPU kernels.
-See [BLAS Build](../build.md#blas-build).
+See [BLAS Build](../guides/build.md#blas-build).
 
 AOCL download / install: https://www.amd.com/en/developer/aocl.html
 
@@ -138,3 +144,8 @@ Keep the sourced AOCL env (or `LD_LIBRARY_PATH`) set when running binaries, or d
 1. https://www.amd.com/en/developer/aocl.html
 2. https://cmake.org/cmake/help/latest/module/FindBLAS.html#blas-lapack-vendors
 3. https://github.com/amd/blis
+
+## Related pages
+- [Backend zendnn](backend-zendnn.md)
+- [Build](../guides/build.md)
+- [Documentation index](../README.md)

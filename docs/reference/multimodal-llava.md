@@ -1,5 +1,11 @@
 # LLaVA
 
+Usage, conversion and mode detection notes for LLaVA 1.5 and 1.6 models.
+
+**Who it is for:** Users running LLaVA models.
+
+**Prerequisites:** LLaVA model weights and an mmproj file.
+
 Currently this implementation supports [llava-v1.5](https://huggingface.co/liuhaotian/llava-v1.5-7b) variants,
 as well as llava-1.6 [llava-v1.6](https://huggingface.co/collections/liuhaotian/llava-16-65b9e40155f60fd046a5ccf2) variants.
 
@@ -141,3 +147,7 @@ When running llava-cli you will see a visual information right before the prompt
 
 
 Alternatively just pay notice to how many "tokens" have been used for your prompt, it will also show 1000+ tokens for llava-1.6
+
+## Related pages
+- [Multimodal](multimodal.md)
+- [Documentation index](../README.md)

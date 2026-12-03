@@ -1,4 +1,11 @@
-## Build profiling
+# Build profiling
+
+Working notes on measuring and improving llama.cpp build time.
+
+**Who it is for:** Contributors investigating slow builds.
+
+**Prerequisites:** Clang and ClangBuildAnalyzer installed.
+
 This page is a working document for analyzing the current build and try to
 identify ways to improve the build time.
 
@@ -120,3 +127,7 @@ PCH = precompiled header.
 Full = includes building Server, Tools, and Tests.
 UB   = unity build for models
 ```
+
+## Related pages
+- [Build](build.md)
+- [Documentation index](../README.md)

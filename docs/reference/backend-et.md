@@ -1,5 +1,11 @@
 # llama.cpp for ET
 
+Reference for the ET backend: supported platforms, limitations and build steps.
+
+**Who it is for:** Developers targeting ET accelerators.
+
+**Prerequisites:** An ET toolchain and supported hardware.
+
 - [Background](#background)
 - [Limitations](#limitations)
 - [Build](#build)
@@ -175,3 +181,8 @@ address the following capabilities in the future:
 * More oprtator support
 * Better TTS model support
 * Enable more quantization format support
+
+## Related pages
+- [Build backends](../guides/build-backends.md)
+- [Backend zdnn](backend-zdnn.md)
+- [Documentation index](../README.md)

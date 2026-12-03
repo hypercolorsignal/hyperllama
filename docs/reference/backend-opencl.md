@@ -1,5 +1,11 @@
 # llama.cpp for OpenCL
 
+Platform, data type and build reference for the OpenCL backend.
+
+**Who it is for:** Users running llama.cpp through OpenCL.
+
+**Prerequisites:** An OpenCL driver and platform-specific build tools.
+
 - [llama.cpp for OpenCL](#llamacpp-for-opencl)
   - [Background](#background)
     - [Llama.cpp + OpenCL](#llamacpp--opencl)
@@ -28,7 +34,7 @@ OpenCL (Open Computing Language) is an open, royalty-free standard for cross-pla
 
 ### Llama.cpp + OpenCL
 
-The llama.cpp OpenCL backend is designed to enable llama.cpp on **Qualcomm Adreno GPU** firstly via OpenCL. Thanks to the portabilty of OpenCL, the OpenCL backend can also run on certain Intel GPUs such as those that do not have [SYCL](/docs/backend/SYCL.md) support although the performance is not optimal.
+The llama.cpp OpenCL backend is designed to enable llama.cpp on **Qualcomm Adreno GPU** firstly via OpenCL. Thanks to the portabilty of OpenCL, the OpenCL backend can also run on certain Intel GPUs such as those that do not have [SYCL](backend-sycl.md) support although the performance is not optimal.
 
 ## OS
 
@@ -329,3 +335,8 @@ ninja
 
 - Improve flash attention
 - Improve OpenCL C kernels performance
+
+## Related pages
+- [Build backends](../guides/build-backends.md)
+- [Backend sycl](backend-sycl.md)
+- [Documentation index](../README.md)

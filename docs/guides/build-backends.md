@@ -1,5 +1,11 @@
 # Build llama.cpp with accelerated backends
 
+Build instructions for each accelerated backend, split out of the main build guide.
+
+**Who it is for:** Users building llama.cpp with GPU or accelerator support.
+
+**Prerequisites:** A working local build environment and the backend SDK or driver.
+
 Backend-specific build and run instructions split out of [build.md](./build.md).
 
 ## Sections in this page
@@ -21,7 +27,7 @@ SYCL is a higher-level programming model to improve programming productivity on 
 
 llama.cpp based on SYCL is used to **support Intel GPU** (Data Center Max series, Flex series, Arc series, Built-in GPU and iGPU).
 
-For detailed info, please refer to [llama.cpp for SYCL](./backend/SYCL.md).
+For detailed info, please refer to [llama.cpp for SYCL](../reference/backend-sycl.md).
 
 ## CUDA
 
@@ -32,7 +38,7 @@ You may find the official downloads here: [NVIDIA developer site](https://develo
 
 
 #### Compile and run inside a Fedora Toolbox Container
-We also have a [guide](./backend/CUDA-FEDORA.md) for setting up CUDA toolkit in a Fedora [toolbox container](https://containertoolbx.org/).
+We also have a [guide](./cuda-fedora.md) for setting up CUDA toolkit in a Fedora [toolbox container](https://containertoolbx.org/).
 
 **Recommended for:**
 - ***Necessary*** for users of [Atomic Desktops for Fedora](https://fedoraproject.org/atomic-desktops/); such as: [Silverblue](https://fedoraproject.org/atomic-desktops/silverblue/) and [Kinoite](https://fedoraproject.org/atomic-desktops/kinoite/).
@@ -58,7 +64,7 @@ Note that this also builds the CPU backend by default. On Windows on ARM, MSVC's
 support for the ARM NEON intrinsics used by the CPU backend may be incomplete, so
 a CUDA build produced entirely with MSVC might have a slower CPU backend. If CPU
 performance matters, try following the split build used in our release workflow
-([.github/workflows/release.yml](../.github/workflows/release.yml)): the CPU backend
+([.github/workflows/release.yml](../../.github/workflows/release.yml)): the CPU backend
 is built with clang (`cmake/arm64-windows-llvm.cmake`) and the CUDA backend with MSVC
 (`cmake/arm64-windows-msvc-cuda.cmake`), and the artifacts are merged afterwards.
 
@@ -503,7 +509,7 @@ llm_load_tensors:       CANN model buffer size = 13313.00 MiB
 llama_init_from_model:       CANN compute buffer size =  1260.81 MiB
 ```
 
-For detailed info, such as model/device supports, CANN install, please refer to [llama.cpp for CANN](./backend/CANN.md).
+For detailed info, such as model/device supports, CANN install, please refer to [llama.cpp for CANN](../reference/backend-cann.md).
 
 ## ZenDNN
 
@@ -535,7 +541,7 @@ You can test with:
 ./build/bin/llama-cli -m PATH_TO_MODEL -p "Building a website can be done in 10 steps:" -n 50
 ```
 
-For detailed information about hardware support, setup instructions, and performance optimization, refer to [llama.cpp for ZenDNN](./backend/ZenDNN.md).
+For detailed information about hardware support, setup instructions, and performance optimization, refer to [llama.cpp for ZenDNN](../reference/backend-zendnn.md).
 
 ## Arm® KleidiAI™
 KleidiAI provides optimized Arm CPU microkernels used by the ggml CPU backend. Enabling it at build time makes those kernels available; it does not force every operation to use KleidiAI. At runtime, llama.cpp selects the best compatible CPU kernel from the detected CPU features, tensor type, operation shape, and active backend priority.
@@ -636,7 +642,7 @@ If the CPU does not support the required SME-family capability for a bundled ker
 ## OpenCL
 
 This provides GPU acceleration through OpenCL on recent Adreno GPU.
-More information about OpenCL backend can be found in [OPENCL.md](./backend/OPENCL.md) for more information.
+More information about OpenCL backend can be found in [OPENCL.md](../reference/backend-opencl.md) for more information.
 
 ### Android
 
@@ -792,3 +798,7 @@ For build instructions and usage examples, refer to [OPENVINO.md](../reference/b
 ## Hexagon
 
 Check [README.md](../reference/backend-snapdragon.md) for target specific build and run info.
+
+## Related pages
+- [Build](build.md)
+- [Documentation index](../README.md)

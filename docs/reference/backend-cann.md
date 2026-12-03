@@ -1,5 +1,11 @@
 # llama.cpp for CANN
 
+Hardware, software and environment reference for the CANN backend.
+
+**Who it is for:** Users running llama.cpp on Ascend hardware.
+
+**Prerequisites:** Supported Ascend hardware and the CANN toolkit.
+
  - [Background](#background)
  - [News](#news)
  - [OS](#os)
@@ -9,7 +15,7 @@
  - [Docker](#docker)
  - [Linux](#linux)
  - [Environment variable setup](#environment-variable-setup)
- - [TODO](#todo)
+ - [TODO(#todo)
 
 
 ## Background
@@ -270,7 +276,7 @@ cmake --build build --config release
 
 1. **Retrieve and prepare model**
 
-    You can refer to the general [*Obtaining and quantizing models*](../../README.md#obtaining-and-quantizing-models) guide for model prepration.
+    You can refer to the general [*Obtaining and quantizing models*](../guides/models.md) guide for model prepration.
 
     **Notes**:
 
@@ -361,3 +367,8 @@ Enable operator fusion during computation, default is false. This option fuses c
 ### GGML_CANN_NO_PINNED
 
 Disable pinned (host-locked) host buffers. When it is set (any value), `aclrtMallocHost` is not called: the CANN host buffer type allocates regular CPU memory instead and the backend reports no `host_buffer` capability, so host-side staging uses pageable memory. Use it when pinned host allocation fails, or when the pinned memory is needed by other processes on the host.
+
+## Related pages
+- [Build backends](../guides/build-backends.md)
+- [Backend sycl](backend-sycl.md)
+- [Documentation index](../README.md)
