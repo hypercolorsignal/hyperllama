@@ -65,6 +65,8 @@ llama serve -hf ggml-org/Qwen3.5-0.8B-GGUF
 
 ## Documentation
 
+- [Documentation index](docs/README.md)
+
 #### Tools
 
 - [cli](tools/cli/README.md)
